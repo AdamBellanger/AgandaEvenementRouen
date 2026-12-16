@@ -238,4 +238,4 @@ Interface simple et lisible (Tailwind de base). La DA soignée est réservée au
 - [x] **Step 2:** Pour chaque piste, une maquette HTML statique autonome (Google Fonts autorisées pour la maquette) montrant l'accueil avec **de vrais événements** tirés de la base : la sélection en affiches + le début de la liste. Chaque piste fixe : typo display (ni Clash Display ni League Gothic) + typo texte, palette (fond sombre + couleurs d'accent par catégorie), signature graphique liée à l'affiche ou au billet (pas l'étoile ✦), traitement de la note éditoriale.
 - [x] **Step 3:** `docs/da/README.md` : une ligne par piste (intention, typos, palette) + captures.
 - [x] **Step 4:** Commit `docs: pistes de DA`.
-- [ ] **Step 5 — ARRÊT :** présenter les pistes à Adam et attendre son choix. Ensuite, écrire le **plan 2** (pages publiques, animations, déploiement Docker + récupération planifiée dans le conteneur) à partir de la piste choisie.
+- [x] **Step 5 — ARRÊT :** présenter les pistes à Adam et attendre son choix. Ensuite, écrire le **plan 2** (pages publiques, animations, déploiement Docker + récupération planifiée dans le conteneur) à partir de la piste choisie.

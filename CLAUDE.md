@@ -33,10 +33,13 @@
 - [x] Plan 1 exécuté (Tasks 1 à 9, branche `2026-12-16-agenda-rouen-fondations`).
       OpenAgenda validé : agenda `11362982`, 737 événements à venir, 735 avec
       image, Licence Ouverte 2.0 (`docs/openagenda.md`).
-- [ ] **Prochaine étape : Adam choisit une piste de DA** dans `docs/da/`
-      (Talon, Colle ou Tampon, voir `docs/da/README.md`).
-- [ ] Plan 2 (pages publiques, animations, déploiement Docker + récupération
-      planifiée) : à écrire à partir de la piste choisie.
+- [x] DA choisie par Adam (16/12/2026) : **piste 1 · Talon** (chaque événement
+      est un billet à talon détachable), référence `docs/da/piste-1.html`.
+- [x] Plan 2 écrit : `docs/superpowers/plans/2026-12-16-agenda-rouen-site-public.md`
+      (jetons DA, dates, filtres, accueil, fiche, animations, rideau,
+      récupération planifiée, Docker + Lighthouse).
+- [ ] **Prochaine étape : Adam relit le plan 2, puis on l'exécute à partir de
+      la Task 1.** Point d'arrêt : Task 9 Step 6 (premier déploiement sur le serveur).
 - En local : `npm run ingest` remplit `data/agenda.db`, puis `npm run dev` et
   `/admin` (mot de passe dans `.env`). Toute écriture en base passe par
   `db.transaction` (file d'attente dans `createDb`, voir `lib/db/client.ts`).

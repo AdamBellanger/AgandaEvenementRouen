@@ -1,5 +1,9 @@
 # Pistes de DA — Agenda Rouen
 
+> **Choix d'Adam (16/12/2026) : piste 1 · Talon.** Chaque événement est un billet
+> avec talon détachable. Le plan 2 (`docs/superpowers/plans/2026-12-16-agenda-rouen-site-public.md`)
+> part de `piste-1.html`.
+
 Trois maquettes de l'accueil (sélection de la semaine + début de la liste),
 avec de **vrais événements** de la base (récupération OpenAgenda du
 16/12/2026). Ouvrir les fichiers `.html` dans un navigateur : l'heure du badge
