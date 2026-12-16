@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Piste 3 — Tampon · Agenda Rouen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Manrope:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b1024;          /* bleu nuit, programme de saison */
+    --paper: #f3ead6;       /* crème */
+    --ink: #0b1024;
+    --muted: #8d93ad;
+    --line: #232a48;
+    --stamp: #ff4a3d;       /* encre de tampon */
+    --display: "Fraunces", serif;
+    --text: "Manrope", sans-serif;
+    --mono: "IBM Plex Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--bg); color: var(--paper); font-family: var(--text); scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+  body { min-height: 100vh; overflow-x: hidden; }
+  body::before { content: ""; position: fixed; inset: -50%; z-index: 50; pointer-events: none; opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .wrap { padding: 0 clamp(16px, 4vw, 64px); }
+  svg.defs { position: absolute; width: 0; height: 0; }
+
+  header { display: flex; justify-content: space-between; align-items: center; padding-block: 22px; border-bottom: 1px solid var(--line); }
+  .logo { font-family: var(--display); font-size: 22px; font-weight: 600; font-variation-settings: "SOFT" 100, "opsz" 30; }
+  .logo i { font-weight: 300; }
+  /* Badge : petit tampon rond qui porte l'heure */
+  .badge { display: flex; align-items: center; gap: 12px; font: 500 12px/1 var(--mono); }
+  .badge .seal { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--stamp); color: var(--stamp); display: grid; place-items: center; font-size: 9px; letter-spacing: .1em; rotate: -12deg; filter: url(#rough); }
+
+  .hero { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 30px; padding-top: clamp(40px, 9vh, 120px); padding-bottom: 50px; }
+  .kicker { font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin-bottom: 22px; }
+  h1 { font-family: var(--display); font-weight: 350; font-size: clamp(58px, 11.5vw, 190px); line-height: .88; letter-spacing: -.035em; font-variation-settings: "SOFT" 50, "opsz" 144; }
+  h1 em { font-weight: 700; font-style: italic; color: var(--paper); }
+  .mask { display: block; overflow: hidden; padding-bottom: .06em; }
+  .mask > span { display: block; }
+  .bigstamp { width: clamp(120px, 15vw, 200px); aspect-ratio: 1; color: var(--stamp); rotate: 14deg; filter: url(#rough); }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .bigstamp { justify-self: end; margin-top: -40px; } }
+
+  /* Programme : une tête d'affiche + cinq */
+  .prog { display: grid; grid-template-columns: repeat(6, 1fr); gap: 46px 28px; padding-bottom: 110px; counter-reset: n; }
+  .item { position: relative; color: var(--paper); text-decoration: none; grid-column: span 2; display: grid; gap: 14px; align-content: start; counter-increment: n; }
+  .item:first-child { grid-column: span 4; grid-row: span 2; }
+  .prog { grid-auto-flow: dense; }
+  .item:first-child .t { font-size: clamp(34px, 4vw, 62px); }
+  @media (max-width: 900px) { .prog { grid-template-columns: 1fr 1fr; } .item, .item:first-child { grid-column: span 1; grid-row: auto; } .item:first-child { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .prog { grid-template-columns: 1fr; } }
+  .num { font: 500 12px/1 var(--mono); color: var(--muted); display: flex; gap: 14px; border-top: 1px solid var(--paper); padding-top: 10px; }
+  .num::before { content: "N°" counter(n, decimal-leading-zero); color: var(--paper); }
+  .img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--line); }
+  .item:first-child .img { aspect-ratio: 7 / 10; }
+  @media (max-width: 900px) { .item:first-child .img { aspect-ratio: 5 / 4; } }
+  .img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s cubic-bezier(.16,1,.3,1), filter .6s; filter: sepia(.15) saturate(.9); }
+  .item:hover .img img { transform: scale(1.035); filter: none; }
+  .credit { position: absolute; left: 8px; bottom: 8px; font: 400 10px/1 var(--mono); color: var(--paper); text-shadow: 0 0 6px #000; }
+  /* Tampon de date, encre de la catégorie, tamponné de travers */
+  .stamp { position: absolute; right: -14px; top: 28px; width: 112px; height: 112px; color: var(--acc); rotate: var(--r, -9deg); filter: url(#rough); mix-blend-mode: screen; transition: rotate .5s cubic-bezier(.16,1,.3,1), scale .5s; }
+  .item:first-child .stamp { width: 160px; height: 160px; right: -20px; top: 24px; }
+  @media (max-width: 900px) { .item:first-child .stamp { width: 104px; height: 104px; right: -8px; } }
+  .item:hover .stamp { rotate: calc(var(--r, -9deg) + 12deg); scale: 1.06; }
+  .t { font-family: var(--display); font-weight: 500; font-size: clamp(22px, 2vw, 30px); line-height: 1; letter-spacing: -.02em; font-variation-settings: "SOFT" 80, "opsz" 72; }
+  .where { font-size: 13px; color: var(--muted); }
+  .where b { color: var(--paper); font-weight: 500; }
+  /* Note éditoriale = annotation en marge, soulignée à l'encre */
+  .note { font-family: var(--display); font-style: italic; font-size: 18px; line-height: 1.3; font-variation-settings: "SOFT" 100, "opsz" 24; padding-left: 18px; border-left: 2px solid var(--stamp); max-width: 52ch; }
+  .note b { font-style: normal; font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--stamp); display: block; margin-bottom: 6px; }
+
+  .list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 18px; border-top: 1px solid var(--paper); padding-top: 26px; }
+  h2 { font-family: var(--display); font-weight: 350; font-size: clamp(40px, 6vw, 90px); line-height: .9; letter-spacing: -.03em; font-variation-settings: "SOFT" 50, "opsz" 144; }
+  h2 em { font-style: italic; font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 500 13px/1 var(--mono); }
+  .chip { background: none; border: 0; color: var(--muted); padding: 6px 0; border-bottom: 1px solid transparent; font: inherit; }
+  .chip.on { color: var(--paper); border-color: var(--stamp); }
+  .rows { list-style: none; padding: 10px 0 140px; }
+  /* Programme imprimé : titre ....... date */
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .ti { display: flex; align-items: baseline; gap: 12px; font-family: var(--display); font-size: clamp(20px, 2.2vw, 32px); font-weight: 400; line-height: 1.1; letter-spacing: -.015em; font-variation-settings: "SOFT" 60, "opsz" 72; }
+  .ti::after { content: ""; flex: 1; border-bottom: 2px dotted var(--line); translate: 0 -6px; min-width: 30px; }
+  .row:hover .ti { font-style: italic; }
+  .when { font: 500 14px/1.2 var(--mono); align-self: baseline; text-align: right; }
+  .when small { display: block; color: var(--muted); font-size: 12px; }
+  .pl { font-size: 13px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+  .pl i { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
+
+  .has-cursor, .has-cursor a { cursor: none; }
+  .cursor { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; }
+  .cursor::after { content: attr(data-label); position: absolute; translate: -50% -50%; display: grid; place-items: center; width: 8px; height: 8px; border-radius: 50%; background: var(--stamp); color: var(--paper); font: italic 600 15px/1 var(--display); white-space: nowrap; overflow: hidden; transition: width .3s, height .3s; }
+  .cursor.is-label::after { width: 84px; height: 84px; }
+  .preview { position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; }
+  .preview img { width: 240px; aspect-ratio: 5 / 4; object-fit: cover; translate: 34px -50%; opacity: 0; clip-path: inset(0 0 100% 0); transition: opacity .2s, clip-path .45s cubic-bezier(.16,1,.3,1); display: block; }
+  .preview.on img { opacity: 1; clip-path: inset(0); }
+  .progress { position: fixed; right: 12px; top: 20vh; height: 60vh; width: 1px; background: var(--line); z-index: 30; }
+  .progress i { position: absolute; inset: 0; background: var(--stamp); transform-origin: top; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" /><feDisplacementMap in="SourceGraphic" scale="2.2" /><feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 0.85 1" /></feComponentTransfer></filter></svg>
+  <div class="cursor"></div>
+  <div class="preview"><img alt="" /></div>
+  <div class="progress"><i></i></div>
+
+  <header class="wrap">
+    <div class="logo">Agenda <i>de</i> Rouen</div>
+    <div class="badge"><span data-clock></span><span class="seal">ROUEN</span></div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <p class="kicker">Programme · semaine 51 · 14 – 20 décembre</p>
+        <h1>
+          <span class="mask"><span data-reveal>Ce qu'on irait</span></span>
+          <span class="mask"><span data-reveal><em>voir</em> cette semaine</span></span>
+        </h1>
+      </div>
+      <svg class="bigstamp" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="3" />
+        <circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <text font-family="IBM Plex Mono" font-size="14" letter-spacing="5" fill="currentColor"><textPath href="#ring">SÉLECTION · AGENDA DE ROUEN · SEMAINE 51 ·</textPath></text>
+        <text x="100" y="98" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="44" fill="currentColor">14-20</text>
+        <text x="100" y="124" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" letter-spacing="4" fill="currentColor">DÉC. 26</text>
+      </svg>
+    </section>
+
+    <section class="wrap"><div class="prog" id="prog"></div></section>
+
+    <section class="wrap">
+      <div class="list-head">
+        <h2>Tout le <em>programme</em></h2>
+        <div class="chips" id="chips"></div>
+      </div>
+      <ul class="rows" id="rows"></ul>
+    </section>
+  </main>
+
+<script>const DATA = {"poster":[{"title":"Marché de Noël de Rouen","category":"Fête - Salon - Marché","city":"Rouen","venue":"Place de la Cathédrale","start":"2026-12-16T10:00:00.000Z","last":"2026-12-27T19:00:00.000Z","dateCount":32,"price":"Entrée libre","image":"https://img.openagenda.com/main/ade90d9615954a568b4025ade506e357.full.image.jpg","credit":null},{"title":"Les Nuits Polaires","category":"Spectacle","city":"Rouen","venue":"Théâtre des Deux Rives","start":"2026-12-16T14:00:00.000Z","last":"2026-12-19T16:00:00.000Z","dateCount":8,"price":"10 euros","image":"https://img.openagenda.com/main/a1e9cd5496c44cbbb24bb32ea4362fd2.full.image.jpg","credit":"Vincent Muteau"},{"title":"Installations lumineuses à l'Aître Saint-Maclou","category":"Exposition","city":"Rouen","venue":"Aître Saint-Maclou","start":"2026-12-16T08:00:00.000Z","last":"2027-01-12T18:00:00.000Z","dateCount":47,"price":null,"image":"https://img.openagenda.com/main/6cff5938c3d640a89afac346d6eaa8b5.full.image.jpg","credit":null},{"title":"Une nouvelle expérience au coeur du 13e siècle.","category":"Balades - Découverte - Visite","city":"Rouen","venue":"Donjon de Rouen","start":"2026-12-16T10:00:00.000Z","last":"2027-12-31T18:00:00.000Z","dateCount":478,"price":null,"image":"https://img.openagenda.com/main/5e1d41a3164b43de8b7776da547691dc.full.image.jpg","credit":null},{"title":"Audition Minute des élèves de l'EMDAE !","category":"Musique","city":"Saint-Aubin-lès-Elbeuf","venue":"Médiathèque L'Odyssée - Saint-Aubin-lès-Elbeuf","start":"2026-12-16T16:00:00.000Z","last":"2026-12-16T17:30:00.000Z","dateCount":1,"price":null,"image":"https://img.openagenda.com/main/9697047e58d14a1b9279cb5e3e2c6fd3.full.image.jpg","credit":null},{"title":"Puzzle participatif","category":"Stage - Atelier - Jeu","city":"Rouen","venue":"Bibliothèque Parment","start":"2026-12-15T23:00:00.000Z","last":"2027-02-06T17:00:00.000Z","dateCount":64,"price":"Gratuit, sur inscription","image":"https://img.openagenda.com/main/dacc660e0e5b4fa9aa2504a0747b93ee.full.image.jpg","credit":null}],"list":[{"title":"S'emparer du paysage","category":"Exposition","city":"Mont-Saint-Aignan","venue":"Maison de l'Université","start":"2026-12-16T07:45:00.000Z","last":"2026-12-18T16:00:00.000Z","dateCount":35,"price":"Entrée libre","image":"https://img.openagenda.com/main/a85008c9c18b41ca9a2358d7df60b9c8.full.image.jpg","credit":"Claire Lebreton"},{"title":"Ensemble nous sommes Monet, l’incroyable défi","category":"Exposition","city":"Rouen","venue":"Porte 10 Espace d'exposition au CHU","start":"2026-12-16T08:00:00.000Z","last":"2027-01-08T15:00:00.000Z","dateCount":46,"price":"Entrée libre","image":"https://img.openagenda.com/main/9ba5fdb105674cffb9b61a7ba0c91f94.full.image.jpg","credit":"Citémômes"},{"title":"Marie s'installe à la bibliothèque","category":"Stage - Atelier - Jeu","city":"Saint-Étienne-du-Rouvray","venue":"Médiathèque Elsa-Triolet","start":"2026-12-16T09:00:00.000Z","last":"2027-01-09T16:30:00.000Z","dateCount":26,"price":"Entrée libre","image":"https://img.openagenda.com/main/9601a72656d94db4a567afb38c9d41df.full.image.jpg","credit":null},{"title":"Collecte de sang","category":"Conférence - Rencontre - Débat","city":"Saint-Étienne-du-Rouvray","venue":"Salle festive","start":"2026-12-16T09:30:00.000Z","last":"2026-12-16T17:00:00.000Z","dateCount":2,"price":"Prendre rendez-vous en ligne.","image":"https://img.openagenda.com/main/276254d3f95b4726a724ab01f456cf00.full.image.jpg","credit":null},{"title":"Gala glacé","category":"Spectacle","city":"Rouen","venue":"Patinoire Nathalie-Péchalat","start":"2026-12-16T12:00:00.000Z","last":"2026-12-16T15:00:00.000Z","dateCount":1,"price":"Gratuit, sur inscription","image":"https://img.openagenda.com/main/b2c6ac5d84e6420f976ba37a0b1e14c5.full.image.jpg","credit":null},{"title":"Troc de Noël","category":"Fête - Salon - Marché","city":"Saint-Étienne-du-Rouvray","venue":"Espace Georges-Déziré","start":"2026-12-16T12:30:00.000Z","last":"2026-12-19T11:30:00.000Z","dateCount":21,"price":null,"image":"https://img.openagenda.com/main/d338bfae337b46fab7f6e033318eba28.full.image.jpg","credit":null},{"title":"Village d’ateliers créatifs - Fêtes de fin d’année","category":"Stage - Atelier - Jeu","city":"Rouen","venue":"Pavillon des transitions","start":"2026-12-16T13:00:00.000Z","last":"2026-12-16T16:00:00.000Z","dateCount":2,"price":"gratuit sur inscription","image":"https://img.openagenda.com/main/39f85569dd21411883308bb5ba208512.full.image.jpg","credit":null},{"title":"Après midi givrés","category":"Fête - Salon - Marché","city":"Rouen","venue":"Place de la Cathédrale","start":"2026-12-16T14:00:00.000Z","last":"2026-12-20T16:00:00.000Z","dateCount":11,"price":"Entrée libre","image":"https://img.openagenda.com/main/afd6f223759a4e519a0b68a1f22fc5dd.full.image.jpg","credit":null}]};</script>
+<script>
+/* Encres de tampon, une par catégorie */
+const ACCENTS = {
+  "Spectacle": "#ff4a3d", "Musique": "#ffc53d", "Exposition": "#5fb4ff", "Fête - Salon - Marché": "#ff7fb0",
+  "Balades - Découverte - Visite": "#58d68d", "Stage - Atelier - Jeu": "#ff9a3d", "Jeune public": "#b99bff",
+  "Projection - Cinéma": "#3fd0c0", "Sport": "#c8ef4a", "Conférence - Rencontre - Débat": "#e3cf9a", default: "#f3ead6",
+};
+const TZ = "Europe/Paris";
+const fmtDay = new Intl.DateTimeFormat("fr-FR", { timeZone: TZ, weekday: "short", day: "numeric", month: "short" });
+const fmtNum = new Intl.DateTimeFormat("fr-FR", { timeZone: TZ, day: "2-digit" });
+const fmtMon = new Intl.DateTimeFormat("fr-FR", { timeZone: TZ, month: "short" });
+const fmtWd = new Intl.DateTimeFormat("fr-FR", { timeZone: TZ, weekday: "long" });
+const fmtHour = new Intl.DateTimeFormat("fr-FR", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
+const fmtLast = new Intl.DateTimeFormat("fr-FR", { timeZone: TZ, day: "numeric", month: "long" });
+const fmtClock = new Intl.DateTimeFormat("fr-FR", { timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit" });
+const day = (iso) => fmtDay.format(new Date(iso));
+const num = (iso) => fmtNum.format(new Date(iso));
+const mon = (iso) => fmtMon.format(new Date(iso)).replace(".", "");
+const wd = (iso) => fmtWd.format(new Date(iso));
+const hour = (iso) => { const h = fmtHour.format(new Date(iso)); return h === "00:00" ? "" : h.replace(":", " h "); };
+/** « jusqu'au 12 janvier » pour les événements longs, « 8 dates » sinon. */
+const span = (e) => {
+  if (e.dateCount <= 1) return hour(e.start) || "toute la journée";
+  const days = (new Date(e.last) - new Date(e.start)) / 864e5;
+  return days > 6 ? `jusqu'au ${fmtLast.format(new Date(e.last))}` : `${e.dateCount} dates`;
+};
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const short = (c) => (c ?? "Divers").split(" - ")[0];
+const accent = (c) => ACCENTS[c] ?? ACCENTS.default;
+const NOTE = "Notre avis : la cour de l'Aître s'allume à la tombée de la nuit. Y aller vers 18 h, quand il n'y a encore personne.";
+
+function startClock(el) {
+  const tick = () => (el.textContent = fmtClock.format(new Date()));
+  tick();
+  setInterval(tick, 1000);
+}
+
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = matchMedia("(pointer: fine)").matches;
+
+/** Curseur contextuel sans latence (« Voir → ») et aperçu d'image qui suit la souris dans la liste. */
+function startCursor() {
+  if (!finePointer) return;
+  const cursor = document.querySelector(".cursor");
+  const preview = document.querySelector(".preview");
+  document.documentElement.classList.add("has-cursor");
+  addEventListener("pointermove", (ev) => {
+    const t = `translate(${ev.clientX}px, ${ev.clientY}px)`;
+    cursor.style.transform = t;
+    if (preview) preview.style.transform = t;
+    const target = ev.target.closest("[data-cursor]");
+    cursor.dataset.label = target ? target.dataset.cursor : "";
+    cursor.classList.toggle("is-label", !!target);
+    const row = ev.target.closest("[data-preview]");
+    if (preview) {
+      if (row) {
+        if (preview.dataset.src !== row.dataset.preview) {
+          preview.dataset.src = row.dataset.preview;
+          preview.querySelector("img").src = row.dataset.preview;
+        }
+        preview.classList.add("on");
+      } else preview.classList.remove("on");
+    }
+  });
+}
+
+/** Titres qui sortent d'un masque au chargement. */
+function startReveal() {
+  if (reduced) return;
+  document.querySelectorAll("[data-reveal]").forEach((el, i) => {
+    el.animate([{ transform: "translateY(105%)" }, { transform: "translateY(0)" }], {
+      duration: 900, delay: 120 + i * 90, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "both",
+    });
+  });
+}
+
+/** Fil de progression à la place de la barre de défilement. */
+function startProgress() {
+  const bar = document.querySelector(".progress i");
+  if (!bar) return;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleY(${max > 0 ? scrollY / max : 0})`;
+  };
+  addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+function boot() {
+  document.querySelectorAll("[data-clock]").forEach(startClock);
+  startCursor();
+  startReveal();
+  startProgress();
+}
+
+const stamp = (e, i) => `
+  <svg class="stamp" viewBox="0 0 120 120" style="--r:${[-9, 7, -14, 11, -5, 15][i % 6]}deg" aria-hidden="true">
+    <defs><path id="r${i}" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+    <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="2.5" />
+    <circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-width="1" />
+    <text font-family="IBM Plex Mono" font-size="9.5" letter-spacing="2.4" fill="currentColor"><textPath href="#r${i}">${esc(short(e.category).toUpperCase())} · ${esc((e.city || "").toUpperCase())} ·</textPath></text>
+    <text x="60" y="66" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="30" fill="currentColor">${num(e.start)}</text>
+    <text x="60" y="82" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" letter-spacing="2" fill="currentColor">${esc(mon(e.start).toUpperCase())}</text>
+  </svg>`;
+document.getElementById("prog").innerHTML = DATA.poster.map((e, i) => `
+  <a class="item" href="#" data-cursor="Voir" style="--acc:${accent(e.category)}">
+    <span class="num"><span>${esc(day(e.start))} · ${esc(span(e))}</span></span>
+    <div class="img"><img src="${esc(e.image)}" alt="" loading="${i < 3 ? "eager" : "lazy"}" />${e.credit ? `<span class="credit">© ${esc(e.credit)}</span>` : ""}</div>
+    ${stamp(e, i)}
+    <span class="t">${esc(e.title)}</span>
+    <span class="where"><b>${esc(e.venue)}</b> — ${esc(e.city)}</span>
+    ${e.title.includes("Aître") ? `<p class="note"><b>Notre avis</b>${esc(NOTE.replace("Notre avis : ", ""))}</p>` : ""}
+  </a>`).join("");
+document.getElementById("chips").innerHTML = ["Cette semaine", "Ce week-end", "Ce mois-ci", "Spectacle", "Musique", "Exposition", "Toutes les communes ▾"]
+  .map((c, i) => `<button class="chip${i === 0 ? " on" : ""}">${c}</button>`).join("");
+document.getElementById("rows").innerHTML = DATA.list.map((e) => `
+  <li class="row" data-preview="${esc(e.image)}" data-cursor="Voir" style="--acc:${accent(e.category)}">
+    <span class="ti">${esc(e.title)}</span>
+    <span class="when">${esc(day(e.start))}<small>${esc(span(e))}</small></span>
+    <span class="pl"><i></i>${esc(short(e.category))} · ${esc(e.venue)}, ${esc(e.city)}</span>
+  </li>`).join("");
+boot();
+</script>
+</body>
+</html>
