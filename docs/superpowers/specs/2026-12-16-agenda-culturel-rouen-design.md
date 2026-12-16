@@ -2,6 +2,7 @@
 
 > Nom de travail : « Agenda Rouen » (nom définitif et domaine à choisir plus tard).
 > Conversation d'origine : session cloud du 16/12/2026 avec Adam Bellanger.
+> **Validé par Adam le 16/12/2026.**
 
 ## Intention
 
@@ -114,12 +115,14 @@ salles, autres agendas OpenAgenda) viendront plus tard.
   session par cookie signé `httpOnly`). Pas de comptes multiples : ça marche
   que ce soit Adam ou Manon qui tienne la sélection.
 - Fonctions : voir les événements à venir, ajouter ou retirer de la sélection,
-  masquer ou réafficher, et lancer une récupération manuelle.
+  masquer ou réafficher, écrire une **note éditoriale** courte sur un
+  événement (« Notre avis : … », jamais écrasée par la récupération), et
+  lancer une récupération manuelle.
 - L'admin peut être simple visuellement. La DA soignée est pour le site public.
 
 ### Stack (reprise des deux portfolios)
 
-- Next.js 15 (App Router) + TypeScript, Tailwind CSS v4, framer-motion
+- Next.js (App Router), même version que Portfolio2026 (16.3 au 16/12/2026) + TypeScript, Tailwind CSS v4, framer-motion
   (allégé), Lenis, `next/font`.
 - SQLite + Drizzle ORM (connu d'Adam). Choix du driver laissé au builder, avec
   une condition : il doit s'installer sans compilation pénible sous Windows.
