@@ -29,9 +29,11 @@ export async function addToSelection(db: Db, week: string, eventId: number): Pro
 }
 
 export async function removeFromSelection(db: Db, week: string, eventId: number): Promise<void> {
-  await db
-    .delete(weekSelections)
-    .where(and(eq(weekSelections.weekStart, week), eq(weekSelections.eventId, eventId)));
+  await db.transaction(async (tx) => {
+    await tx
+      .delete(weekSelections)
+      .where(and(eq(weekSelections.weekStart, week), eq(weekSelections.eventId, eventId)));
+  });
 }
 
 /** Échange la position avec le voisin du dessus ou du dessous. */
@@ -56,7 +58,9 @@ export async function moveInSelection(db: Db, week: string, eventId: number, dir
 export async function setEditorialNote(db: Db, eventId: number, note: string | null): Promise<void> {
   const trimmed = note?.trim() ?? "";
   const value = trimmed ? Array.from(trimmed).slice(0, NOTE_MAX).join("") : null;
-  await db.update(events).set({ editorialNote: value }).where(eq(events.id, eventId));
+  await db.transaction(async (tx) => {
+    await tx.update(events).set({ editorialNote: value }).where(eq(events.id, eventId));
+  });
 }
 
 export async function lastIngestRun(db: Db) {

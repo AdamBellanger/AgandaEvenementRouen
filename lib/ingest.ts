@@ -90,13 +90,15 @@ export async function ingest(db: Db, sources: SourceAdapter[]): Promise<IngestRe
     }
   }
 
-  await db.insert(ingestRuns).values({
-    startedAt,
-    finishedAt: new Date().toISOString(),
-    ok: result.ok,
-    inserted: result.inserted,
-    updated: result.updated,
-    error: result.errors.length ? result.errors.join("\n") : null,
+  await db.transaction(async (tx) => {
+    await tx.insert(ingestRuns).values({
+      startedAt,
+      finishedAt: new Date().toISOString(),
+      ok: result.ok,
+      inserted: result.inserted,
+      updated: result.updated,
+      error: result.errors.length ? result.errors.join("\n") : null,
+    });
   });
   return result;
 }

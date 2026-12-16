@@ -30,12 +30,16 @@
 - [x] Note éditoriale dans l'admin retenue (jamais écrasée par la récupération).
 - [x] Plan 1 écrit : `docs/superpowers/plans/2026-12-16-agenda-rouen-fondations.md`
       (squelette, vérif OpenAgenda, base, récupération, sélection, admin, pistes de DA).
-- [ ] **Prochaine étape : exécuter le plan 1, à partir de la Task 1.** Cocher les
-      cases du plan au fur et à mesure.
-- [ ] Plan 2 (pages publiques, animations, déploiement) : à écrire après le
-      choix de la DA (Task 9 du plan 1).
-- Points d'arrêt du plan 1 : Task 2 (si OpenAgenda ne suffit pas) et Task 9
-  (choix de la DA par Adam).
+- [x] Plan 1 exécuté (Tasks 1 à 9, branche `2026-12-16-agenda-rouen-fondations`).
+      OpenAgenda validé : agenda `11362982`, 737 événements à venir, 735 avec
+      image, Licence Ouverte 2.0 (`docs/openagenda.md`).
+- [ ] **Prochaine étape : Adam choisit une piste de DA** dans `docs/da/`
+      (Talon, Colle ou Tampon, voir `docs/da/README.md`).
+- [ ] Plan 2 (pages publiques, animations, déploiement Docker + récupération
+      planifiée) : à écrire à partir de la piste choisie.
+- En local : `npm run ingest` remplit `data/agenda.db`, puis `npm run dev` et
+  `/admin` (mot de passe dans `.env`). Toute écriture en base passe par
+  `db.transaction` (file d'attente dans `createDb`, voir `lib/db/client.ts`).
 
 ## Contraintes (résumé, détail dans le design)
 
