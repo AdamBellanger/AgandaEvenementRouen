@@ -90,3 +90,14 @@ export function createLoginLimiter(max = LOGIN_MAX, windowMs = LOGIN_WINDOW_MS) 
 }
 
 export const loginLimiter = createLoginLimiter();
+
+/**
+ * IP du client derrière Nginx Proxy Manager : `X-Real-IP` (posé par le proxy), sinon la
+ * dernière entrée de `X-Forwarded-For` (la première est fournie par le client, donc falsifiable).
+ */
+export function clientIp(headers: Headers): string {
+  const real = headers.get("x-real-ip")?.trim();
+  if (real) return real;
+  const last = headers.get("x-forwarded-for")?.split(",").at(-1)?.trim();
+  return last || "local";
+}

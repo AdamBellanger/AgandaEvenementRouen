@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import {
+  clientIp,
   checkPassword,
   createLoginLimiter,
   createSessionToken,
@@ -78,5 +79,18 @@ describe("loginLimiter", () => {
     const limiter = createLoginLimiter();
     for (let i = 0; i < 6; i++) limiter.hit("1.2.3.4", now);
     expect(limiter.hit("5.6.7.8", now)).toBe(true);
+  });
+});
+
+describe("clientIp", () => {
+  const h = (o: Record<string, string>) => new Headers(o);
+  test("X-Real-IP (posé par le proxy) d'abord", () => {
+    expect(clientIp(h({ "x-real-ip": "10.0.0.1", "x-forwarded-for": "1.1.1.1, 10.0.0.1" }))).toBe("10.0.0.1");
+  });
+  test("sinon la dernière entrée de X-Forwarded-For, pas la première (falsifiable)", () => {
+    expect(clientIp(h({ "x-forwarded-for": "6.6.6.6, 10.0.0.2" }))).toBe("10.0.0.2");
+  });
+  test("rien → local", () => {
+    expect(clientIp(h({}))).toBe("local");
   });
 });
