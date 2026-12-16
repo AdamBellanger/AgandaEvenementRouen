@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # CLAUDE.md — Agenda culturel de Rouen
 
 > Lu automatiquement par Claude Code à chaque session sur ce repo. Il remplace
